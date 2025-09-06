@@ -61,6 +61,7 @@ With **lazy.nvim**:
         layout = nil,
         sketch = nil,
         cli_args = nil, -- nil | { "--pad", "0" } | ...
+        svg = nil, -- render to svg instead of png
       },
       gnuplot = {
         size = nil, -- nil | "800,600" | ...

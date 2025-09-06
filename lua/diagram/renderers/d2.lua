@@ -5,6 +5,7 @@
 ---@field layout? string
 ---@field sketch? boolean
 ---@field cli_args? string[]
+---@field svg? boolean
 
 ---@type table<string, string>
 
@@ -23,7 +24,11 @@ vim.fn.mkdir(cache_dir, "p")
 M.render = function(source, options)
   local hash = vim.fn.sha256(M.id .. ":" .. source)
 
-  local path = vim.fn.resolve(cache_dir .. "/" .. hash .. ".png")
+	local ext = ".png"
+	if options.svg then
+		ext = ".svg"
+	end
+  local path = vim.fn.resolve(cache_dir .. "/" .. hash .. ext)
   if vim.fn.filereadable(path) == 1 then return { file_path = path } end
 
   if not vim.fn.executable("d2") then
